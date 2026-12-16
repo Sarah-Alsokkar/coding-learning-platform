@@ -14,7 +14,6 @@ duration: string;
 progress: number;
 skills: string[];
 icon: string;
-color: string;
 }
 
 const TRACKS_DATA: Track[] = [
@@ -30,7 +29,6 @@ duration: "18 ساعة",
 progress: 65,
 skills: ["HTML5", "CSS3", "JavaScript", "TypeScript", "React", "Next.js"],
 icon: "🌐",
-color: "from-blue-500 to-cyan-500",
 },
 {
 id: "backend-api",
@@ -44,7 +42,6 @@ duration: "22 ساعة",
 progress: 30,
 skills: ["Node.js", "PostgreSQL", "Prisma", "REST API", "Authentication"],
 icon: "⚙️",
-color: "from-emerald-500 to-teal-600",
 },
 {
 id: "python-programming",
@@ -58,7 +55,6 @@ duration: "14 ساعة",
 progress: 100,
 skills: ["Python", "Algorithms", "Data Structures", "OOP"],
 icon: "🐍",
-color: "from-amber-500 to-orange-600",
 },
 {
 id: "fullstack-engineering",
@@ -72,7 +68,6 @@ duration: "35 ساعة",
 progress: 0,
 skills: ["Next.js", "Prisma", "Git & GitHub", "Deployment", "Testing"],
 icon: "🚀",
-color: "from-purple-600 to-indigo-600",
 },
 ];
 
@@ -95,30 +90,33 @@ return matchesLevel && matchesSearch;
 });
 
 return (
-<div dir="rtl" className="min-h-screen bg-slate-50 text-slate-900 py-10 px-4 sm:px-8">
+<div
+dir="rtl"
+className="min-h-screen bg-[#F7F1E5] text-[#28332B] py-10 px-4 sm:px-8"
+>
 <div className="max-w-6xl mx-auto">
 {/* رأس الصفحة */}
 <div className="text-center mb-10">
-<span className="inline-block px-4 py-1.5 rounded-full bg-indigo-100 text-indigo-700 text-sm font-semibold mb-3">
+<span className="inline-block px-4 py-1.5 rounded-full bg-[#E1D8BC] text-[#53634C] text-sm font-semibold mb-3 border border-[#B8B99A]">
 مسارات التعلّم المنظمة
 </span>
-<h1 className="text-3xl sm:text-4xl font-extrabold text-slate-900 mb-3">
+<h1 className="text-3xl sm:text-4xl font-extrabold text-[#28332B] mb-3">
 اختر مسارك البرمجي وابدأ الرحلة
 </h1>
-<p className="text-slate-600 max-w-2xl mx-auto text-base sm:text-lg">
+<p className="text-[#53634C] max-w-2xl mx-auto text-base sm:text-lg">
 مسارات تعليمية متدرجة تأخذك من الأساسيات وحتى بناء مشاريع حقيقية خطوة بخطوة.
 </p>
 </div>
 
     {/* شريط البحث والتصفية حسب المستوى */}
-    <div className="bg-white p-4 rounded-2xl shadow-sm border border-slate-200 mb-8 flex flex-col md:flex-row gap-4 items-center justify-between">
+    <div className="bg-[#E1D8BC]/60 p-4 rounded-2xl border border-[#B8B99A] mb-8 flex flex-col md:flex-row gap-4 items-center justify-between">
       <div className="w-full md:w-1/2">
         <input
           type="text"
           placeholder="ابحث عن مسار أو مهارة (مثل: React, Python, Prisma)..."
           value={searchQuery}
           onChange={(e) => setSearchQuery(e.target.value)}
-          className="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-indigo-500 text-sm"
+          className="w-full px-4 py-2.5 rounded-xl bg-[#F7F1E5] text-[#28332B] placeholder-[#879477] border border-[#B8B99A] focus:outline-none focus:ring-2 focus:ring-[#53634C] text-sm"
         />
       </div>
 
@@ -126,10 +124,10 @@ return (
         {levels.map((level) => (
           <button
             key={level}
-            onClick={() => setSelectedLevel(level)}className={`px-4 py-2 rounded-xl text-sm font-medium transition ${
+            onClick={() => setSelectedLevel(level)}
+            className={`px-4 py-2 rounded-xl text-sm font-medium transition ${
               selectedLevel === level
-                ? "bg-indigo-600 text-white shadow-sm"
-                : "bg-slate-100 text-slate-700 hover:bg-slate-200"
+                ? "bg-[#28332B] text-[#F7F1E5]": "bg-[#F7F1E5] text-[#28332B] border border-[#B8B99A] hover:bg-[#E1D8BC]"
             }`}
           >
             {level}
@@ -140,8 +138,8 @@ return (
 
     {/* شبكة بطاقات المسارات */}
     {filteredTracks.length === 0 ? (
-      <div className="text-center py-16 bg-white rounded-2xl border border-slate-200">
-        <p className="text-slate-500 text-lg">
+      <div className="text-center py-16 bg-[#E1D8BC]/50 rounded-2xl border border-[#B8B99A]">
+        <p className="text-[#53634C] text-lg">
           لا توجد مسارات مطابقة لبحثك حالياً.
         </p>
       </div>
@@ -150,42 +148,34 @@ return (
         {filteredTracks.map((track) => (
           <div
             key={track.id}
-            className="bg-white rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition overflow-hidden flex flex-col justify-between"
+            className="bg-[#E1D8BC]/45 rounded-2xl border border-[#B8B99A] hover:border-[#53634C] transition overflow-hidden flex flex-col justify-between"
           >
             <div>
-              {/* الشريط العلوي الملون للبطاقة */}
-              <div className={`h-2 bg-gradient-to-r ${track.color}`} />
+              {/* الشريط العلوي للبطاقة */}
+              <div className="h-2 bg-[#53634C]" />
 
               <div className="p-6">
                 <div className="flex items-start justify-between gap-4 mb-4">
                   <div className="flex items-center gap-3">
-                    <span className="text-3xl bg-slate-100 p-3 rounded-xl">
+                    <span className="text-3xl bg-[#E1D8BC] border border-[#B8B99A] p-3 rounded-xl">
                       {track.icon}
                     </span>
                     <div>
-                      <h2 className="text-xl font-bold text-slate-900">
+                      <h2 className="text-xl font-bold text-[#28332B]">
                         {track.title}
                       </h2>
-                      <span className="text-xs font-medium text-slate-400">
+                      <span className="text-xs font-medium text-[#879477]">
                         {track.englishTitle}
                       </span>
                     </div>
                   </div>
 
-                  <span
-                    className={`px-3 py-1 rounded-full text-xs font-semibold shrink-0 ${
-                      track.level === "مبتدئ"
-                        ? "bg-emerald-100 text-emerald-700"
-                        : track.level === "متوسط"
-                        ? "bg-amber-100 text-amber-700"
-                        : "bg-purple-100 text-purple-700"
-                    }`}
-                  >
+                  <span className="px-3 py-1 rounded-full text-xs font-semibold shrink-0 bg-[#E1D8BC] text-[#28332B] border border-[#B8B99A]">
                     {track.level}
                   </span>
                 </div>
 
-                <p className="text-slate-600 text-sm leading-relaxed mb-5">
+                <p className="text-[#53634C] text-sm leading-relaxed mb-5">
                   {track.description}
                 </p>
 
@@ -194,7 +184,7 @@ return (
                   {track.skills.map((skill) => (
                     <span
                       key={skill}
-                      className="px-2.5 py-1 bg-slate-100 text-slate-700 rounded-lg text-xs font-medium"
+                      className="px-2.5 py-1 bg-[#F7F1E5] text-[#28332B] border border-[#B8B99A] rounded-lg text-xs font-medium"
                     >
                       {skill}
                     </span>
@@ -202,7 +192,7 @@ return (
                 </div>
 
                 {/* معلومات المدة وعدد الدروس */}
-                <div className="flex items-center gap-6 text-xs text-slate-500 border-t border-slate-100 pt-4">
+                <div className="flex items-center gap-6 text-xs text-[#53634C] border-t border-[#B8B99A]/70 pt-4">
                   <span>📚 {track.lessonsCount} درس</span>
                   <span>⏱️ {track.duration}</span>
                 </div>
@@ -212,13 +202,13 @@ return (
             {/* شريط التقدم وزر الدخول */}
             <div className="px-6 pb-6">
               <div className="mb-4">
-                <div className="flex justify-between text-xs font-medium text-slate-600 mb-1.5">
+                <div className="flex justify-between text-xs font-medium text-[#53634C] mb-1.5">
                   <span>نسبة الإنجاز</span>
                   <span>{track.progress}%</span>
                 </div>
-                <div className="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+                <div className="w-full h-2 bg-[#E1D8BC] rounded-full overflow-hidden">
                   <div
-                    className={`h-full bg-gradient-to-r ${track.color} transition-all`}
+                    className="h-full bg-[#879477] transition-all"
                     style={{ width: `${track.progress}%` }}
                   />
                 </div>
@@ -226,8 +216,9 @@ return (
 
               <Link
                 href={`/lesson?track=${track.id}`}
-                className="block w-full text-center py-2.5 px-4 rounded-xl bg-slate-900 hover:bg-indigo-600 text-white font-semibold text-sm transition"
-              >{track.progress === 0
+                className="block w-full text-center py-2.5 px-4 rounded-xl bg-[#28332B] hover:bg-[#53634C] text-[#F7F1E5] font-semibold text-sm transition"
+              >
+                {track.progress === 0
                   ? "ابدأ المسار الآن"
                   : track.progress === 100
                   ? "مراجعة المسار"
