@@ -7,6 +7,7 @@ import {
   ArrowLeft,
   Braces,
   Coffee,
+  Database,
   Globe,
   Hash,
   LayoutTemplate,
@@ -88,6 +89,13 @@ const QUIZ_LANGUAGES: QuizLanguage[] = [
     description: "بنية اللغة والمجموعات والكائنات والمكتبة القياسية.",
     questionCount: 900,
     icon: Terminal,
+  },
+  {
+    name: "SQL",
+    href: "/quiz/sql",
+    description: "الاستعلامات والجداول والربط والتجميع وأمان قواعد البيانات.",
+    questionCount: 500,
+    icon: Database,
   },
 ];
 
