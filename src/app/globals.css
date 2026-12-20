@@ -1,24 +1,24 @@
 @import "tailwindcss";
 
 :root {
-  --ink: #172321;
-  --muted: #6b7773;
-  --paper: #f7f8f4;
-  --line: #e5e9e2;
-  --green: #177e72;
-  --green-dark: #11665d;
-  --coral: #ec765c;
-  --yellow: #f1c963;
-  --white: #ffffff;
+  --ink: #28332B;         /* النصوص الرئيسية والعناوين */
+  --muted: #53634C;       /* النصوص الفرعية */
+  --paper: #F7F1E5;       /* خلفية الصفحة العامة */
+  --line: #B8B99A;        /* الحدود والفواصل */
+  --green: #53634C;       /* الأزرار الأساسية والعناصر البارزة */
+  --green-dark: #28332B;  /* عند التمرير على الزر (Hover) أو التدرجات الغامقة */
+  --coral: #879477;       /* اللون الثانوي / التمييز */
+  --yellow: #E1D8BC;      /* البطاقات الثانوية أو التنبيهات الهادئة */
+  --white: #F7F1E5;       /* خلفية البطاقات والنصوص فوق الأزرار الغامقة */
 }
-
+  
 * { box-sizing: border-box; }
 html { min-height: 100%; background: var(--paper); }
 body {
   margin: 0;
   color: var(--ink);
   background:
-    radial-gradient(ellipse at 87% 4%, rgba(241, 201, 99, .16), transparent 27rem),
+  radial-gradient(ellipse at 87% 4%, rgba(225,216,188,0.45), transparent ...),
     var(--paper);
   font-family: "Tajawal", "Noto Sans Arabic", "Segoe UI", sans-serif;
   -webkit-font-smoothing: antialiased;
