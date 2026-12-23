@@ -50,11 +50,19 @@ describe("Curriculum Tests", () => {
     assert.equal(new Set(slugs).size, slugs.length);
   });
 
-  it("should not contain duplicate lesson slugs", () => {
-    const lessons = getAllLessons();
-    const slugs = lessons.map((lesson) => lesson.slug);
+ it("should not contain duplicate lesson slugs", () => {
+  const lessons = getAllLessons();
+  const slugs = lessons.map((item) => item.lesson.slug);
 
-    assert.equal(new Set(slugs).size, slugs.length);
-  });
+  const uniqueSlugs = new Set(slugs);
+
+  assert.equal(
+    uniqueSlugs.size,
+    slugs.length,
+    `Duplicate lesson slugs found: ${slugs.join(", ")}`
+   );
+   
+ });
+
 });
 
