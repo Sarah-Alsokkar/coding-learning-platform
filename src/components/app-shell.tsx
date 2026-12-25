@@ -45,9 +45,7 @@ export function AppShell({ active, title, description, children }: AppShellProps
           <span className="brand-mark">م</span>
           <span className="brand-name">مدار<span className="brand-caption">مساحة تعلّم البرمجة</span></span>
         </Link>
-
         <div className="nav-label">مساحة التعلّم</div>
-
         <nav className="nav-list" aria-label="التنقل الرئيسي">
           {links.map(({ id, href, label, icon: Icon }) => (
             <Link className={`nav-item${active === id ? " active" : ""}`} href={href} key={id}>
@@ -55,14 +53,11 @@ export function AppShell({ active, title, description, children }: AppShellProps
             </Link>
           ))}
         </nav>
-
         <div className="sidebar-bottom">
           <div className="nav-label">إدارة المنصة</div>
-
           <nav className="nav-list">
             <Link className="nav-item" href="/admin"><Settings2 />لوحة الإدارة</Link>
           </nav>
-
           <div className="plan-note">
             <strong>تعلّم على إيقاعك</strong>
             <p>درس قصير كل يوم يبني عادة برمجية تدوم.</p>
@@ -74,18 +69,14 @@ export function AppShell({ active, title, description, children }: AppShellProps
       <main className="main-area">
         <header className="topbar">
           <div className="breadcrumb"><span>مساحة التعلّم</span><span>/</span><strong>{title}</strong></div>
-
           <div className="top-actions">
             <span className="xp-chip"><Zap size={14} fill="currentColor" />{progress.xp} XP</span>
             <span className="streak"><Flame size={16} fill="currentColor" /> {progress.streak} يوم</span>
             <span className="avatar" aria-label="الملف الشخصي">م</span>
           </div>
         </header>
-
         {(title || description) && <div className="page-heading"><div><h1>{title}</h1>{description && <p>{description}</p>}</div></div>}
-
         {children}
-
         <nav className="mobile-bottom-nav" aria-label="التنقل">
           {links.filter((link) => ["home", "courses", "practice", "rewards"].includes(link.id)).map(({ id, href, label, icon: Icon }) => (
             <Link className={active === id ? "active" : ""} href={href} key={id}><Icon /><span>{label === "الرئيسية" ? label : label.split(" ")[0]}</span></Link>
